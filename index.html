@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talabalar Tizimi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <form id="regForm" onsubmit="return false;">
+        
+        <div class="step active" id="step1">
+            <h2>1-Qadam: Shaxsiy ma'lumotlar</h2>
+            <div class="form-group">
+                <label for="studentName">Ismingiz va Familiyangiz:</label>
+                <input type="text" id="studentName" required>
+            </div>
+            <div class="form-group">
+                <label for="studentGroup">Guruhingiz:</label>
+                <input type="text" id="studentGroup" required>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn-next" onclick="nextStep(1)">Keyingisi</button>
+            </div>
+        </div>
+
+        <div class="step" id="step2">
+            <h2>2-Qadam: O'qish ma'lumotlari</h2>
+            <div class="form-group">
+                <label for="studentCourse">Nechinchi kurs talabasi:</label>
+                <input type="number" id="studentCourse" min="1" max="4" required>
+            </div>
+            <div class="form-group">
+                <label for="studentBall">To'plagan balingiz:</label>
+                <input type="number" id="studentBall" min="0" max="100" required>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep(2)">Orqaga</button>
+                <button type="button" class="btn-next" onclick="nextStep(2)">Keyingisi</button>
+            </div>
+        </div>
+
+        <div class="step" id="step3">
+            <h2>3-Qadam: Davomat</h2>
+            <div class="form-group">
+                <label for="studentNb">NB lar soni:</label>
+                <input type="number" id="studentNb" min="0" required>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep(3)">Orqaga</button>
+                <button type="button" class="btn-next" style="background-color: #2196F3;" onclick="submitForm()">Ro'yxatdan o'tish</button>
+            </div>
+        </div>
+
+    </form>
+
+    <div id="resultContainer" style="display: none;">
+        <div class="welcome-msg" id="welcomeText"></div>
+        <div class="result-card" id="studentDetails"></div>
+        <div id="warningMessage"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
